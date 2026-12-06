@@ -1,6 +1,8 @@
 # Build plan: project-planning skill
 
-Turns the "AI Project Planning System: Brainstorm Notes" doc into a skill in this repo. The skill is built in six slices, with a pause for your review after each. Each slice gets a detailed plan only when it's reached.
+Turns the "AI Project Planning System: Brainstorm Notes" doc into a skill in this repo.
+
+**Status:** all six slices are written. The dry runs below have not been run yet. For how the finished skill works, see [`project-planning/README.md`](../project-planning/README.md).
 
 ## What we're building
 
@@ -46,7 +48,7 @@ There's one skill with reference files, not one skill per stage, because a piece
 - Project, phase, module, task. A default shape, not a rule; it maps onto epics and stories where a workplace already uses them.
 - Size sets the level: a tiny change is a task; small projects drop levels.
 
-**Also:** a Cursor rule that points at these files, and a README entry.
+**Also:** a README entry. No Cursor rule: this ships as a skill only.
 
 ## Build order
 
@@ -57,14 +59,11 @@ There's one skill with reference files, not one skill per stage, because a piece
 | 3 | `break-points.md` | It orders blockers and asks only the questions that change the path |
 | 4 | `transcript-intake.md` | A sample transcript becomes decided / assumed / missing, plus yes/no questions |
 | 5 | `hierarchy.md` | A one-step change is treated as a task, and stages that don't apply are skipped |
-| 6 | Cursor rule, README | "Plan the code for this endpoint" goes to `planning`; "start planning the new portal" goes to `project-planning` |
+| 6 | READMEs | "Plan the code for this endpoint" goes to `planning`; "start planning the new portal" goes to `project-planning` |
 
 Dry runs use a scratch notepad store, not a real ClickUp space.
 
 ## Open questions
 
-Nothing blocks slice 1.
-
-1. How stages are labelled in the plan store, for example a `stage:` tag. Needed by slice 2.
-2. The existing Cursor rules copy their skill's full text. Can this one point at the files instead, so there's one source of truth? Check in Cursor before slice 6.
-3. A better name than "module". Keep it as a placeholder for now.
+1. Stage labels in the plan store: the skill proposes a `stage` field or tag when the store has nothing. Confirm this default.
+2. A better name than "module". Keep it as a placeholder for now.
