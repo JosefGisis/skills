@@ -19,11 +19,3 @@ Keep it light, just enough to recognize your own work on a later, cold invocatio
 - assumptions and decisions kept in the same place every time
 
 If the store already has something that serves, use it. If it has nothing, propose a default and ask before adding it: a field or tag named `stage` holding the stage name, and two items at the top of the project named `Assumptions` and `Decision log`. Once a choice is made, keep to it.
-
-## Pickup modes
-
-Whatever you find, first say what you think you are looking at.
-
-1. **Recognizable structure:** continue from where the user says they are or what they are stuck on.
-2. **Partial structure:** say what is there, propose the gaps to fill (missing stages, no assumptions list, no decision log), and ask before adding anything.
-3. **Nothing,** for example a bare description: treat it as a fresh start at early discovery.

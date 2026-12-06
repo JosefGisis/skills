@@ -17,9 +17,9 @@ Every exit bar is "good enough to act on", not perfect.
 
 | File | Loaded | Covers |
 | --- | --- | --- |
-| `SKILL.md` | Always | The loop above, the uncertainty rule, and voice style |
+| `SKILL.md` | Always | The loop above, how to start from a plan in any state, the uncertainty rule, and voice style |
 | `references/stages.md` | When checking a stage | The stages, each one's exit and return conditions, and the alignment check |
-| `references/store-contract.md` | Every invocation | What the plan store holds, and how to pick up a plan in any state |
+| `references/store-contract.md` | When reading an unfamiliar store or changing its structure | What the plan store holds, and the light convention for stages, assumptions, and decisions |
 | `references/break-points.md` | When planning a piece or asking questions | Finding and ordering blockers; which questions to ask and how |
 | `references/transcript-intake.md` | When given a transcript or notes | Sorting into decided, assumed, and missing, then writing questions |
 | `references/hierarchy.md` | When sizing or shaping the plan | Project, phase, module, task, and which level work belongs at |
