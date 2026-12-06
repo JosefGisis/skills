@@ -6,8 +6,9 @@ Turns the "AI Project Planning System: Brainstorm Notes" doc into a skill in thi
 
 A new skill, `project-planning`. The existing `planning` skill stays as it is.
 
-- **`planning`** plans the code for one piece of work, inside one conversation.
+- **`planning`** plans the code for one piece of work, inside one conversation. You invoke it yourself when you're performing a task.
 - **`project-planning`** tracks a whole project across sessions. It reads a plan kept outside the chat, tracks each piece's stage, finds blockers, and keeps assumptions and decisions.
+- The two don't hand off to each other. `project-planning` stops at the plan.
 
 There's one skill with reference files, not one skill per stage, because a piece of work can straddle stages. SKILL.md stays short and always loaded; the reference files load only when needed.
 
@@ -25,6 +26,7 @@ There's one skill with reference files, not one skill per stage, because a piece
 - The flow: early discovery, requirements, design (only if needed), implementation, quality control, release, post-release tail.
 - Each stage's exit condition (when it can move on) and return condition (when it goes back).
 - Going back is a diff, not a rewind: only the affected piece reopens, and you approve first.
+- Alignment check, part of the exit for discovery, requirements, design and other stages: confirm with someone that this is still what they want. When you're building for yourself it doesn't apply, but a quick self check-in is recommended.
 
 **`references/store-contract.md`**
 - What the plan store must hold: a tree of items, a stage on each, an assumptions list, a decision log.
@@ -61,11 +63,8 @@ Dry runs use a scratch notepad store, not a real ClickUp space.
 
 ## Open questions
 
-**Needed before slice 1**
-1. Is "alignment confirmed" its own stage, or part of an earlier stage's exit? The notes describe it both ways.
-2. When a piece is ready to build, should this skill hand off to `planning`? The notes don't say.
+Nothing blocks slice 1.
 
-**Can wait**
-3. How stages are labelled in the plan store, for example a `stage:` tag. Needed by slice 2.
-4. The existing Cursor rules copy their skill's full text. Can this one point at the files instead, so there's one source of truth? Check in Cursor before slice 6.
-5. A better name than "module". Keep it as a placeholder for now.
+1. How stages are labelled in the plan store, for example a `stage:` tag. Needed by slice 2.
+2. The existing Cursor rules copy their skill's full text. Can this one point at the files instead, so there's one source of truth? Check in Cursor before slice 6.
+3. A better name than "module". Keep it as a placeholder for now.
