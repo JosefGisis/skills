@@ -4,7 +4,7 @@ Four levels by default, not more:
 
 - **Project:** the whole thing, with its vision.
 - **Phase:** a stretch of a larger project, such as planning or implementation (phase one, phase two).
-- **Module:** one coherent piece of work inside a phase, for example design within planning, or the API within implementation. It is a whole piece of work, not a bundle of loose tasks. Modules are self-contained: they can run in parallel or in sequence and be taken out easily. ("Module" is a placeholder name.)
+- **Module:** one coherent piece of work inside a phase, for example design within planning, or the API within implementation. It is a whole piece of work, not a bundle of loose tasks. Modules are self-contained: they can run in parallel or in sequence and be taken out easily.
 - **Task:** one individual piece of work inside a module, such as creating one endpoint.
 
 ## A default shape, not a rule

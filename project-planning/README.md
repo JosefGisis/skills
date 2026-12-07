@@ -2,8 +2,6 @@
 
 Plans and tracks a whole software project across sessions. The plan lives outside the chat, in ClickUp, Jira, a notepad, or anything that can hold a tree. Every invocation starts by reading it.
 
-It works at project level. For planning the code of a single task, use the `planning` skill.
-
 ## How it works
 
 1. Reads the plan store and says what it thinks it is looking at.

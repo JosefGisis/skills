@@ -24,7 +24,7 @@ A backend refactor may never need design; a small front-end change might. Skip s
 6. Release
 7. Post-release tail
 
-The lines between stages are not clean. They are often murky, and work often returns to them.
+Stages are clearly defined, but a stage does not have to be 100 percent finished before work moves on, and work can move back to an earlier stage. Moving on means the exit condition is met, not that everything is known.
 
 ## Alignment check
 
@@ -84,7 +84,7 @@ Design and the built result never match exactly. Close enough to reach the next 
 
 ## Implementation
 
-Not one shot: it includes check-ins, bug fixes, and testing a front end along the way. Getting it running (DevOps) is the last step inside implementation, not part of release.
+Not one shot: it includes check-ins, bug fixes, and testing a front end along the way. Getting it running (DevOps) belongs to implementation. Where it falls in the order is decided in each project's plan.
 
 **Exit:** the piece does what the design and requirements say, and it is running somewhere quality control can try it.
 
@@ -109,7 +109,7 @@ The checks scale with the work: a few minutes of clicking through for a small ch
 
 ## Release
 
-Opening the door and turning on the lights: getting the work into the hands of the people it is for. Not the same as DevOps, which already happened.
+Opening the door and turning on the lights: getting the work into the hands of the people it is for. Not the same as DevOps, which is planned as part of implementation.
 
 Before releasing, know whether it can be undone. An easy rollback needs less ceremony than one that is not.
 

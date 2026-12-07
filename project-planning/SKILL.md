@@ -7,16 +7,15 @@ description: >-
   transcripts, get unstuck on a piece of work, check whether a piece can move
   to its next stage, or reopen an earlier decision after a review, bug, or
   stakeholder comment. Works at project level: stages, break points,
-  assumptions, and decisions. Distinct from the planning skill, which plans the
-  code for a single task while performing it. Requires explicit invocation.
+  assumptions, and decisions. Requires explicit invocation.
 disable-model-invocation: true
 ---
 
 # Project Planning
 
-This skill provides the oversight a project otherwise lacks when one person holds everything. The failure it exists to prevent: diving into a complicated or interesting piece too early, then spinning for weeks polishing something that does not need to be perfect yet, often solving a hard piece before the pieces that would have made it simple.
+This skill automates project planning so the user does not have to run it by hand. It provides the oversight a project otherwise lacks when one person holds everything: it keeps the plan in an outside store, knows for each piece of work what stage it is in, what has to be true before it moves on, and when to stop, and keeps the assumptions and decisions behind it.
 
-The answer is knowing, for each piece of work, what stage it is in, what has to be true before it moves on, and when to stop.
+One failure it prevents along the way: diving into a complicated or interesting piece too early, then spinning for weeks polishing something that does not need to be perfect yet, often solving a hard piece before the pieces that would have made it simple.
 
 ## Conflict priority
 
@@ -24,7 +23,7 @@ When rules pull in different directions:
 
 1. **The store is the source of truth** (§1). The chat is gone next session; anything not in the store is lost.
 2. **Ask before a leap that could send work the wrong way** (§6). A wrong turn costs weeks; a question costs a minute.
-3. **Good enough to act on** (§4). Stopping at the bar is what prevents the spinning this skill exists for.
+3. **Good enough to act on** (§4). Stopping at the bar is what prevents spinning.
 4. **Brevity** (§7). The user is often mid-task or on voice.
 
 ## 1. Start cold, every time
