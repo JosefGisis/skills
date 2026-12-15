@@ -46,7 +46,7 @@ For example:
 
 ## 3. The core question: can the next step start?
 
-Each piece of work carries its own stage. A project is never in one stage; only its pieces are.
+Each piece of work carries its own stage. A project is never in one stage; only its pieces are. Stage is a field on each item, not a level of the tree: phases and modules say what the work is, and stage says where it stands (`references/hierarchy.md`).
 
 For the piece in question, check its stage's exit condition in `references/stages.md`, together with the user.
 

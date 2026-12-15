@@ -3,9 +3,17 @@
 Four levels by default, not more:
 
 - **Project:** the whole thing, with its vision.
-- **Phase:** a stretch of a larger project, such as planning or implementation (phase one, phase two).
-- **Module:** one coherent piece of work inside a phase, for example design within planning, or the API within implementation. It is a whole piece of work, not a bundle of loose tasks. Modules are self-contained: they can run in parallel or in sequence and be taken out easily.
+- **Phase:** a stretch of a larger project that delivers something on its own, such as a working core and then a second feature set (phase one, phase two). A phase is not a stage.
+- **Module:** one coherent piece of work inside a phase, for example the editor or the API within phase one. It is a whole piece of work, not a bundle of loose tasks. Modules are self-contained: they can run in parallel or in sequence and be taken out easily.
 - **Task:** one individual piece of work inside a module, such as creating one endpoint.
+
+## Phases and stages are separate
+
+The tree is structure: what the work is and how it is cut up. Stage is a field on each item: where that work stands now. Keep them on separate axes.
+
+- A phase moves through the stages over time; it is not one of them. Do not make a phase, list or folder per stage.
+- Work done up front for the whole project, such as discovery and design before any build, can sit in one planning phase, with each module tagged with its stage.
+- Moving work to the next stage changes its stage field, never where it sits in the tree.
 
 ## A default shape, not a rule
 
