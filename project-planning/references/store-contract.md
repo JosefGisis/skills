@@ -7,7 +7,7 @@ The contract is loose, not a strict template. Plans differ per project: some hav
 ## What the store holds
 
 - **A tree of items.** Project, phase, module, task by default; read whatever levels the tool uses, including epics and stories.
-- **A stage on each item.** One of the stages in `stages.md`, held as a field or tag, never as a list, folder or phase of its own.
+- **A stage on each item.** One of the stages in `stages.md`, held as a field or tag on the item, even where a phase is named after a stage.
 - **An assumptions list.** Each entry: the assumption, what depends on it, and how expensive it is to undo. It stays visible; do not nag about it.
 - **A decision log.** Each entry: the question, the answer, who answered, who relayed it (for example a manager speaking for a stakeholder), when, and what it unblocked. Recommended when other people are involved; in solo work it is optional.
 
