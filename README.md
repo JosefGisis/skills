@@ -16,6 +16,7 @@ Each skill is a folder containing a `SKILL.md` with YAML frontmatter (`name`, `d
 - **[bug-fix](bug-fix/SKILL.md)** — rules for diagnosing and resolving a single targeted bug without band-aids, collateral damage, or unsolicited refactors.
 - **[bug-triage](bug-triage/SKILL.md)** — triages finding lists from any source, dedupes, ranks by confidence, runs proposal agents, then implements approved fixes in isolated worktrees and resolves linked PR comments. Explicit invoke only.
 - **[bug-session](bug-session/SKILL.md)** — runs parallel Bugbot-class reviewers over a PR or diff, gathers findings, and hands the list to `bug-triage`. Explicit invoke only.
+- **[commit-split](commit-split/SKILL.md)** — splits a large pile of uncommitted changes into small, logically ordered commits: stages one piece at a time and hands over a specific plain-imperative message for the user to commit. Never commits itself. Explicit invoke only (`/commit-split`).
 - **[prompt-auditor](prompt-auditor/SKILL.md)** — audits a draft prompt, closes material gaps with quick questions, and returns a sectioned improved prompt runnable with a single yes. Explicit invoke only (`/prompt-auditor`).
 
 ## Cursor Project Rules (`.cursor/rules/`)
@@ -44,7 +45,7 @@ To install or update skills globally:
 
 ```bash
 mkdir -p ~/.claude/skills
-for s in deliberate planning project-planning implementation clean-code javascript review bug-fix bug-triage bug-session prompt-auditor; do
+for s in deliberate planning project-planning implementation clean-code javascript review bug-fix bug-triage bug-session prompt-auditor commit-split; do
   cp -r "$s" ~/.claude/skills/
 done
 ```
@@ -53,7 +54,7 @@ Or for a specific project:
 
 ```bash
 mkdir -p /path/to/your/project/.claude/skills
-for s in deliberate planning project-planning implementation clean-code javascript review bug-fix bug-triage bug-session prompt-auditor; do
+for s in deliberate planning project-planning implementation clean-code javascript review bug-fix bug-triage bug-session prompt-auditor commit-split; do
   cp -r "$s" /path/to/your/project/.claude/skills/
 done
 ```
