@@ -43,7 +43,7 @@ Gather each reviewer’s report into one raw finding set (preserve which reviewe
 
 ### 4. Hand off to bug-triage
 
-Invoke the `bug-triage` skill with the collected finding list (and PR/context refs). Triage owns: dedupe/rank/confidence, decisions, proposal agents (using `bug-fix` under triage’s constraints), worktree implements, and PR resolve/reply.
+Invoke the `bug-triage` skill with the collected finding list (and PR/context refs). Triage owns: dedupe/rank/confidence, decisions, proposal agents (using `bug-fix` under triage’s constraints), worktree implements, and bringing fixes into the user's tree one at a time for review.
 
 ## Composability
 

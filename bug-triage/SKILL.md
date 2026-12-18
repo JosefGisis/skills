@@ -3,8 +3,9 @@ name: bug-triage
 description: >-
   Triages a finding list from any source end to end: dedupes and ranks it,
   decides which findings are real and how to fix them using bug-fix judgment,
-  implements those fixes in isolated worktrees, and resolves linked PR comments
-  when relevant. Asks the user only when the intended product behavior is
+  implements those fixes in isolated worktrees, then brings them into the
+  user's working tree one at a time, unstaged, for review. Never commits on
+  the user's branch. Asks the user only when the intended product behavior is
   ambiguous. Use when explicitly asked to triage bugs, process PR review
   comments, or handle a prefabricated error list. Does not discover issues — use
   bug-session for multi-agent review discovery. Requires explicit invocation.
@@ -13,7 +14,9 @@ disable-model-invocation: true
 
 # Bug Triage
 
-Explicit entry point. Takes a **finding list from any source** and runs it to completion: rank, decide, implement, and reply where relevant.
+Explicit entry point. Takes a **finding list from any source** and runs it to completion: rank, decide, implement, then bring each fix into the user's working tree for review.
+
+Fixes never land as commits on the user's branch. The user has to see every change before it becomes history, so each fix arrives unstaged, one at a time, and the user commits it.
 
 This skill does **not** surface new issues. For parallel Bugbot-class discovery, invoke `bug-session` (which hands its list to this skill).
 
@@ -21,7 +24,7 @@ Disclose briefly once that bug-triage is in use. The agent running this skill is
 
 ## Workflow
 
-Run these steps in order. Do not stop for approval between them.
+Run steps 1–6 in order without stopping for approval. Step 7 waits for the user.
 
 ### 1. Obtain the finding list
 
@@ -70,25 +73,57 @@ Do not ask which findings to pursue, whether to continue, or whether to approve 
 
 ### 5. Implement
 
-For each finding marked for implementation:
+Fixes are built in worktrees so they can run in parallel without touching the user's files. If worktrees are unavailable, **stop and say so**. Do not edit the main working tree instead.
 
-1. Create a **separate git worktree**. If worktrees are unavailable, **stop and say so** — do not edit the main working tree instead.
-2. Spawn a subagent in that worktree. Tell it to follow `bug-fix` and `implementation`, apply **only** the decided proposal, commit in that worktree, and not resolve or reply on PR comments. If the proposal cannot be applied as written, it stops and reports that — it does not invent a different fix.
+**Set up the base.** Check `git status --porcelain` and record whether the user's tree is **clean** or **dirty**. That mode drives step 7.
 
-Run implement agents in parallel when safe. After they finish, **integrate** (merge or cherry-pick) onto the session/target branch. On integrate conflict: **stop and ask** — do not force-resolve.
+- **Clean:** the base is `HEAD`.
+- **Dirty:** findings may be about the uncommitted code, so the worktrees need it too. Create a throwaway branch `bug-triage/base` from `HEAD` in its own worktree. Copy the user's uncommitted changes into it: apply `git diff HEAD --binary`, then copy the untracked files listed by `git ls-files --others --exclude-standard`. Commit them there as one commit. This commit only exists on the throwaway branch. It lets each fix become its own clean commit on top, separate from the user's work. Don't touch the user's tree or index while doing this.
 
-### 6. PR resolve / reply when relevant
+**Build each fix.** For each finding marked for implementation:
 
-When a finding was tied to a PR review comment (or similar) **and** the implement step succeeded on a change that will attach to that PR, the **orchestrator** resolves and replies on that comment.
+1. Create a worktree on a new branch `bug-triage/<finding-id>` from the base.
+2. Spawn a subagent in that worktree. Tell it to follow `bug-fix` and `implementation`, apply **only** the decided proposal, commit it as one commit on that branch, and not touch PR comments. If the proposal cannot be applied as written, it stops and reports that. It does not invent a different fix.
 
-Do **not** reply for: “not a concern,” skipped findings, or failed implements.
+Run implement agents in parallel when safe.
 
-### 7. Report
+### 6. Report
 
-Summarize what was fixed, what was skipped and why, what is pending a product question, and any integrate or worktree blockers.
+Summarize:
+- each fix that is ready: the finding, a one-line description of the change, and the files it touches
+- what was skipped and why
+- what is pending a product question
+- any worktree blockers
+- the tree mode (clean or dirty) and what that means for step 7
+
+Then wait. Bring nothing in until the user says to.
+
+### 7. Bring in, one fix at a time
+
+When the user says to bring the fixes in, run one round per fix, in the step 2 order. The user never runs git commands for this. You do.
+
+**Each round:**
+
+1. **Check the tree.**
+   - **Clean mode:** the tree should be clean again, meaning the user committed the previous fix. If it isn't, ask whether to continue anyway. Continuing would mix this fix into the uncommitted one.
+   - **Dirty mode:** compare the lines this fix changes with the user's uncommitted changes (`git diff HEAD`). If they overlap, say so before applying. Those changes can't be cleanly separated later. Let the user choose whether to apply it or skip it.
+2. **Apply** the fix's own commit to the user's tree as unstaged changes: `git diff <fix>^ <fix> --binary | git apply`. Don't stage it, commit it, or use `--3way`, which touches the index. If it doesn't apply cleanly, usually because the user edited those lines since triage, stop and report it. Don't force it in.
+3. **Show it.**
+   - **Clean mode:** `git diff` now shows exactly this fix. Give the finding, a short description of the change, and point the user to their diff view.
+   - **Dirty mode:** the fix is now mixed into the user's own changes, so their diff view can't isolate it. Show the fix's own diff in chat (the output of `git diff <fix>^ <fix>`) together with the finding and description. That diff holds exactly the fix's lines and nothing of the user's.
+   - **Both modes:** if the finding came from a PR review comment, link the comment this fix addresses.
+4. **Clean up** that fix's worktree and branch.
+5. **Stop and wait.** The user reviews and commits (`commit-split` can help in dirty mode). Then they say "next" or "skip".
+
+**Reject.** If the user rejects a fix after it was applied, remove it with `git diff <fix>^ <fix> --binary | git apply -R`. That reverses only the fix and leaves the user's own changes in place.
+
+**When done,** remove the `bug-triage/base` branch and worktree if there is one. List any fixes that were skipped or never brought in.
+
+**PR comments.** Don't resolve or reply on PR comments. The fixes aren't shipped until the user commits and pushes them. Once the last fix is in, list which comments each brought-in fix addresses. Resolve them only if the user asks after pushing.
 
 ## Composability
 
 - **Solo one-off fix** → invoke `bug-fix` directly (not this skill).
 - **Discovery then triage** → `bug-session` → this skill.
 - **Already have a list** → this skill only.
+- **Committing brought-in fixes** → `commit-split`, especially in dirty mode, where fixes are mixed with the user's own work.
